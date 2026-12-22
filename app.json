@@ -48,6 +48,7 @@
         }
       ],
       "expo-build-properties",
+      "./plugins/with-passport-mac-access.cjs",
       "expo-localization",
       [
         "expo-secure-store",

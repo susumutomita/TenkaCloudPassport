@@ -21,6 +21,7 @@ import {
   type LegacyCleanupFlow,
   LegacyModelCleanupSection,
 } from './LegacyModelCleanupSection';
+import MacAccessGuide from './MacAccessGuide';
 
 /** Conversation inference is retired; explicit data erasure remains available. */
 interface SettingsScreenProps {
@@ -183,6 +184,14 @@ export default function SettingsScreen({
         })}
       </View>
       <LearningEntry
+        locale={locale}
+        disabled={
+          dataErasure.busy ||
+          dataErasure.loading ||
+          dataErasure.recoveryRequired
+        }
+      />
+      <MacAccessGuide
         locale={locale}
         disabled={
           dataErasure.busy ||

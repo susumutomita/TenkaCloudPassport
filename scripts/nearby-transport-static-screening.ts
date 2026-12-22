@@ -44,8 +44,8 @@ const CANDIDATE_NAMES = {
 } as const;
 
 const REPOSITORY_BASELINE = {
-  expoSdk: '58.0.20',
-  reactNative: '0.88.0',
+  expoSdk: '58.1.4',
+  reactNative: '0.88.2',
   androidCompileSdk: 37,
   androidTargetSdk: 36,
   iosMinimum: '16.4',
