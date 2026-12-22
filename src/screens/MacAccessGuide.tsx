@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  NativeModules,
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import type { Locale } from '../app/i18n/locale';
 import ActionButton from '../components/ActionButton';
 import Card from '../components/Card';
@@ -8,6 +15,9 @@ import { colors, spacing } from '../ui/theme';
 const GUIDE = {
   ja: {
     title: '自分のMac',
+    connect: 'Macの画面共有を開く',
+    preview: 'iPhone実機向けの検証版',
+    couldNotOpen: '画面共有を開けませんでした。もう一度お試しください。',
     open: '画面共有の準備を確認',
     close: '案内を閉じる',
     status: '準備案内のみ・未接続',
@@ -23,6 +33,9 @@ const GUIDE = {
   },
   en: {
     title: 'My Mac',
+    connect: 'Open Mac Screen Sharing',
+    preview: 'iPhone device preview',
+    couldNotOpen: 'Could not open Screen Sharing. Try again.',
     open: 'Review screen sharing setup',
     close: 'Close guide',
     status: 'Setup guide only · Not connected',
@@ -47,12 +60,35 @@ export default function MacAccessGuide({
 }) {
   const [expanded, setExpanded] = useState(false);
   const t = GUIDE[locale];
+  const { PassportMacAccess } = NativeModules as {
+    readonly PassportMacAccess?: {
+      readonly present?: (locale: Locale) => Promise<void>;
+    };
+  };
+  const bridge = Platform.OS === 'ios' ? PassportMacAccess : undefined;
+  const canConnect = typeof bridge?.present === 'function';
+  const showMacAccess = async () => {
+    if (disabled || !canConnect) return;
+    try {
+      await bridge?.present?.(locale);
+    } catch {
+      Alert.alert(t.title, t.couldNotOpen);
+    }
+  };
   return (
     <Card>
       <Text accessibilityRole="header" style={styles.title}>
         {t.title}
       </Text>
-      <Text style={styles.status}>{t.status}</Text>
+      <Text style={styles.status}>{canConnect ? t.preview : t.status}</Text>
+      {canConnect ? (
+        <ActionButton
+          disabled={disabled}
+          label={t.connect}
+          onPress={() => void showMacAccess()}
+          variant="primary"
+        />
+      ) : null}
       <ActionButton
         disabled={disabled}
         label={expanded ? t.close : t.open}
@@ -61,12 +97,15 @@ export default function MacAccessGuide({
       />
       {expanded ? (
         <View style={styles.details}>
-          {t.steps.map((step) => (
+          {(canConnect
+            ? t.steps.filter((_, index) => index !== 1)
+            : t.steps
+          ).map((step) => (
             <Text key={step} style={styles.body}>
               {step}
             </Text>
           ))}
-          <Text style={styles.body}>{t.detail}</Text>
+          {canConnect ? null : <Text style={styles.body}>{t.detail}</Text>}
           <Text style={styles.status}>{t.reference}</Text>
           <Text selectable style={styles.body}>
             https://support.apple.com/ja-jp/guide/mac-help/mh11848/mac
