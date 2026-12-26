@@ -1,18 +1,49 @@
 name: Good First Issue
-description: Product Boundary 内の小さく独立した Contribution を定義する。
+description: 使う人の困り事と直った後の動きを1件書きます。
 title: "[Good First Issue] "
-labels:
-  - good first issue
+labels: [good first issue]
 body:
   - type: markdown
     attributes:
-      value: |
-        CONCEPT、Product Contract、Privacy Data Inventory、Quality Bar を先に確認してください。
+      value: CONCEPT、Product Contract、Privacy Data Inventory、Quality Bar を確認し、件名は利用者から見た結果にする。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 概要
+      description: だれが何をしようとして、何に困るかを最初の1〜2文で。直し方や質問から始めない。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題 1
+      description: どの側の話か。普通の操作を順に書き、仕様上の動きと実際の動きを比べる。
+    validations:
+      required: true
+  - type: textarea
+    id: second
+    attributes:
+      label: 問題 2
+      description: 問題1を直しても残る、同じ目的に関係する問題だけ。なければ空欄。
   - type: textarea
     id: outcome
     attributes:
-      label: 利用者が観察できる Outcome
-      description: 実装の内部手段ではなく、完了後に何が確認できるかを 1 つ書く。
+      label: できるようになること
+      description: 直ったあと、だれが何をでき、どの操作で確かめるか。
+    validations:
+      required: true
+  - type: input
+    id: decision
+    attributes:
+      label: 決めること
+      description: 判断事項は1つ。なければ「なし」。
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 詳細
+      description: 出典と原文、今の挙動のコード、他機能への影響、環境やログ。未確認はそう書く。
     validations:
       required: true
   - type: textarea
